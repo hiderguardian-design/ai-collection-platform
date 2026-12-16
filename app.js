@@ -39,8 +39,8 @@
   }
 
   function safe(value) {
-    return String(value || '').replace(/[&<>'\"]/g, function(c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', \"'\": '&#039;', '\"': '&quot;' }[c];
+    return String(value || '').replace(/[&<>'"]/g, function(c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#039;', '"': '&quot;' }[c];
     });
   }
   function niceLikes(value) { return value >= 1000 ? `${(value / 1000).toFixed(1)}k` : String(value); }
