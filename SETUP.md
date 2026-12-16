@@ -2,7 +2,7 @@
 
 本文档说明如何把当前纯前端 + localStorage 版本升级为「GitHub Pages + Supabase + Cloudflare R2」推荐组合。
 
-> 原则：**不配置也能用**。`index.html` 内置了双模式——没填 key 时完全按原来的 localStorage 行为运行；填了 key 并登录后，作品 / 待审核 / 点赞 / 收藏自动云端同步，跨设备可见。
+> 原则：**不配置也能用**。`core.js`（由 `index.html` 引入）内置了双模式——没填 key 时完全按原来的 localStorage 行为运行；填了 key 并登录后，作品 / 待审核 / 点赞 / 收藏自动云端同步，跨设备可见。
 
 ## 总成本（免费额度，2026-08 确认）
 
@@ -61,13 +61,13 @@ create policy pix_media_public_read on storage.objects
   for select to public using (bucket_id = 'pix-media');
 ```
 
-## 三、拿 key 填进 index.html（2 分钟）
+## 三、拿 key 填进 core.js（2 分钟）
 
 1. 项目左侧 **Settings → API**（或项目首页底部）。
 2. 复制两个值：
    - **Project URL**（形如 `https://xxxxxxxx.supabase.co`）
    - **anon public key**（一长串 `eyJ...`）
-3. 打开 `index.html`，找到文件顶部配置块（搜索 `SUPABASE_URL`）：
+3. 打开 `core.js`（由 `index.html` 引入），找到顶部配置块（搜索 `SUPABASE_URL`）：
 
 ```js
 const SUPABASE_URL = 'https://YOUR-PROJECT.supabase.co';  // ← 替换成你的 Project URL
@@ -78,7 +78,7 @@ const SUPABASE_ANON_KEY = 'YOUR-ANON-PUBLIC-KEY';          // ← 替换成你�
 
 ## 四、推送上线（本地已无 .git，必须走 GitHub 更新）
 
-改完 index.html 后用 MCP GitHub 工具（`create_or_update_file`，需要当前 SHA）或网页端直接编辑提交到 `main` 分支，GitHub Actions 会自动重新部署到 Pages，1-2 分钟生效。
+改完 `core.js` 后用 MCP GitHub 工具（`create_or_update_file`，需要当前 SHA）或网页端直接编辑提交到 `main` 分支，GitHub Actions 会自动重新部署到 Pages，1-2 分钟生效。
 
 ## 五、验证
 
